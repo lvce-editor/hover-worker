@@ -1,9 +1,10 @@
+import type { Hover } from '../GetHoverDetails/GetHoverDetails.ts'
 import * as Assert from '../Assert/Assert.ts'
 import * as ExtensionManagementHover from '../ExtensionManagementHover/ExtensionManagementHover.ts'
 
 interface HoverSuccessResult {
   readonly error: undefined
-  readonly hover: any
+  readonly hover: Hover | undefined
 }
 
 interface HoverErrorResult {

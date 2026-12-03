@@ -1,4 +1,5 @@
 import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
+import type { Hover } from '../GetHoverDetails/GetHoverDetails.ts'
 import * as EditorWorker from '../EditorWorker/EditorWorker.ts'
 
 interface TextDocument {
@@ -18,7 +19,7 @@ const getTextDocument = async (editorUid: number, languageId: string): Promise<T
   }
 }
 
-export const executeHoverProvider = async (editorUid: number, editorLanguageId: string, offset: number): Promise<any> => {
+export const executeHoverProvider = async (editorUid: number, editorLanguageId: string, offset: number): Promise<Hover | undefined> => {
   const textDocument = await getTextDocument(editorUid, editorLanguageId)
   return ExtensionManagementWorker.invoke('Extensions.executeHoverProvider', textDocument, offset)
 }

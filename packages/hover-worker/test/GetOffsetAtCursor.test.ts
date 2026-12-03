@@ -18,8 +18,8 @@ test('getOffsetAtCursor should handle string editor UIDs', () => {
 })
 
 test('getOffsetAtCursor should handle null/undefined editor UIDs', () => {
-  const result1 = getOffsetAtCursor(null as any)
-  const result2 = getOffsetAtCursor(undefined as any)
+  const result1 = getOffsetAtCursor(null)
+  const result2 = getOffsetAtCursor(undefined)
 
   expect(result1).toBe(0)
   expect(result2).toBe(0)

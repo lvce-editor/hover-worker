@@ -1,7 +1,7 @@
 import * as MeasureTextHeight from '../MeasureTextHeight/MeasureTextHeight.ts'
 import * as TokenizeCodeBlock from '../TokenizeCodeBlock/TokenizeCodeBlock.ts'
 
-interface Hover {
+export interface Hover {
   readonly displayString?: unknown
   readonly displayStringLanguageId?: unknown
   readonly documentation?: unknown

@@ -1,3 +1,4 @@
+import type { Diagnostic } from '../GetHoverVirtualDom/GetHoverVirtualDom.ts'
 import * as Assert from '../Assert/Assert.ts'
 import * as EditorWorker from '../EditorWorker/EditorWorker.ts'
 import { getHoverDetails } from '../GetHoverDetails/GetHoverDetails.ts'
@@ -6,19 +7,19 @@ import { getOffsetAtCursor } from '../GetOffsetAtCursor/GetOffsetAtCursor.ts'
 import { getPositionAtCursor } from '../GetPositionAtCursor/GetPositionAtCursor.ts'
 import * as Hover from '../Hover/Hover.ts'
 
-interface Diagnostic {
+interface EditorDiagnostic extends Diagnostic {
   readonly rowIndex: number
 }
 
 interface EditorHoverInfo {
   readonly documentation: string
   readonly lineInfos: Awaited<ReturnType<typeof getHoverDetails>>['lineInfos']
-  readonly matchingDiagnostics: Diagnostic[]
+  readonly matchingDiagnostics: EditorDiagnostic[]
   readonly x: number
   readonly y: number
 }
 
-const getMatchingDiagnostics = <TDiagnostic extends Diagnostic>(
+const getMatchingDiagnostics = <TDiagnostic extends EditorDiagnostic>(
   diagnostics: readonly TDiagnostic[],
   rowIndex: number,
   columnIndex: number,
@@ -49,8 +50,7 @@ export const getEditorHoverInfo = async (
   const { columnIndex, rowIndex } = await getPositionAtCursor(editorUid)
   const offset = getOffsetAtCursor(editorUid)
 
-  // @ts-ignore
-  const diagnostics = await EditorWorker.invoke('Editor.getDiagnostics', editorUid)
+  const diagnostics: readonly EditorDiagnostic[] = await EditorWorker.invoke('Editor.getDiagnostics', editorUid)
 
   const wordPart = await EditorWorker.getWordBefore(editorUid, rowIndex, columnIndex)
   const wordStart = columnIndex - wordPart.length
@@ -58,8 +58,7 @@ export const getEditorHoverInfo = async (
   // TODO
   const editor = {}
   const { x, y } = getHoverPositionXy(editor, rowIndex, wordStart)
-  // @ts-ignore
-  const matchingDiagnostics = getMatchingDiagnostics<Diagnostic>(diagnostics, rowIndex, columnIndex)
+  const matchingDiagnostics = getMatchingDiagnostics(diagnostics, rowIndex, columnIndex)
 
   const { error, hover } = await Hover.getHover(editorUid, editorLanguageId, offset)
   if (!hover) {
