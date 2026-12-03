@@ -3,14 +3,24 @@ import * as KeyModifier from '../KeyModifier/KeyModifier.ts'
 import * as WhenExpression from '../WhenExpression/WhenExpression.ts'
 import * as WidgetId from '../WidgetId/WidgetId.ts'
 
-const getCommand = (shortId: string): any => {
+interface KeyBindingCommand {
+  readonly args: readonly [name: string, method: string, editorId: number, widgetId: number]
+  readonly command: string
+}
+
+export interface KeyBinding extends KeyBindingCommand {
+  readonly key: number
+  readonly when: number
+}
+
+const getCommand = (shortId: string): KeyBindingCommand => {
   return {
     args: ['Hovers', `Hovers.${shortId}`, 0, WidgetId.Hover],
     command: 'Editor.executeWidgetCommand',
   }
 }
 
-export const getKeyBindings = (): readonly any[] => {
+export const getKeyBindings = (): readonly KeyBinding[] => {
   return [
     {
       key: KeyCode.DownArrow,

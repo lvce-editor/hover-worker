@@ -7,7 +7,7 @@ import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 import * as VirtualDomElements from '../VirtualDomElements/VirtualDomElements.ts'
 import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
-interface Diagnostic {
+export interface Diagnostic {
   readonly code: number
   readonly message: string
   readonly source: string

@@ -1,8 +1,9 @@
 import { test, expect } from '@jest/globals'
+import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { renderContent } from '../src/parts/RenderContent/RenderContent.ts'
 
 test('renderContent should return array for valid input', () => {
-  const result = renderContent({ uid: 123 } as any, { uid: 456 } as any)
+  const result = renderContent({ ...createDefaultState(), uid: 123 }, { ...createDefaultState(), uid: 456 })
 
   expect(Array.isArray(result)).toBe(true)
   expect(result).toHaveLength(3)
@@ -11,11 +12,11 @@ test('renderContent should return array for valid input', () => {
 })
 
 test('renderContent should handle different state objects', () => {
-  const state1 = { uid: 111 }
-  const state2 = { uid: 222 }
+  const state1 = { ...createDefaultState(), uid: 111 }
+  const state2 = { ...createDefaultState(), uid: 222 }
 
-  const result1 = renderContent(state1 as any, state2 as any)
-  const result2 = renderContent(state2 as any, state1 as any)
+  const result1 = renderContent(state1, state2)
+  const result2 = renderContent(state2, state1)
 
   expect(Array.isArray(result1)).toBe(true)
   expect(Array.isArray(result2)).toBe(true)

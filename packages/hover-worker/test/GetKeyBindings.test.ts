@@ -25,9 +25,7 @@ test('getKeyBindings should include navigation keys', () => {
 test('getKeyBindings should include Ctrl+Space for toggle details', () => {
   const result = getKeyBindings()
   const toggleBinding = result.find((binding) => binding.key === 2057) // CtrlCmd | Space
-  expect(toggleBinding).toBeDefined()
-  expect(toggleBinding.command).toBe('Editor.executeWidgetCommand')
-  expect(toggleBinding.args).toEqual(['Hovers', 'Hovers.toggleDetails', 0, 6])
+  expect(toggleBinding).toMatchObject({ args: ['Hovers', 'Hovers.toggleDetails', 0, 6], command: 'Editor.executeWidgetCommand' })
 })
 
 test('getKeyBindings should have consistent command structure', () => {

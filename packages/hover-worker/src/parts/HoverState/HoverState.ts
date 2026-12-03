@@ -1,8 +1,10 @@
+import type { Diagnostic } from '../GetHoverVirtualDom/GetHoverVirtualDom.ts'
+import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 type LineInfo = readonly string[]
 
 export interface HoverState {
   readonly documentation: string
-  readonly documentationVirtualDom: readonly any[]
+  readonly documentationVirtualDom: readonly VirtualDomNode[]
   readonly editorLanguageId: string
   readonly editorUid: number
   readonly fallbackDisplayStringLanguageId: string
@@ -19,7 +21,7 @@ export interface HoverState {
   readonly hoverPaddingRight: number
   readonly leadingWord: string
   readonly lineInfos: readonly LineInfo[]
-  readonly matchingDiagnostics: readonly any[]
+  readonly matchingDiagnostics: readonly Diagnostic[]
   readonly uid: number
   readonly version: number
   readonly width: number

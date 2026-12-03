@@ -1,6 +1,7 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'editor.diagnostic-hover-long-text'
+// Requires the integrated renderer to apply measured hover bounds for a multiline diagnostic.
 export const skip = 1
 
 export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main }) => {
