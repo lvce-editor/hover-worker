@@ -41,7 +41,7 @@ const getChildCount = (
   documentationVirtualDom: readonly VirtualDomNode[],
   diagnostics: readonly Diagnostic[],
 ): number => {
-  const diagnosticsCount = diagnostics && diagnostics.length > 0 ? 1 : 0
+  const diagnosticsCount = diagnostics.length > 0 ? 1 : 0
   const lineInfosCount = lineInfos.length > 0 ? 1 : 0
   const documentationCount = documentationVirtualDom.length > 0 ? 1 : 0
   return lineInfosCount + documentationCount + diagnosticsCount
@@ -73,7 +73,7 @@ export const getHoverVirtualDom = (
     className: hoverClassName,
     type: VirtualDomElements.Div,
   })
-  if (diagnostics && diagnostics.length > 0) {
+  if (diagnostics.length > 0) {
     dom.push({
       childCount: diagnostics.length * 2,
       className: problemClassName,
