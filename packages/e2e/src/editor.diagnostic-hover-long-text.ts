@@ -10,6 +10,9 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/src/test.xyz`, 'globalThis.AbortSignal.abort()')
   await Main.openUri(`${tmpDir}/src/test.xyz`)
+  // Hover content comes only from asynchronously provided diagnostics; wait until they are applied.
+  const diagnostic = Locator('.Diagnostic')
+  await expect(diagnostic).toHaveCount(1)
   await Editor.setCursor(0, 11)
 
   await Editor.openHover()
