@@ -7,7 +7,7 @@ test('renderItems sends an empty virtual DOM when hover content is empty', () =>
   const oldState = createDefaultState()
   const newState = { ...createDefaultState(), uid: 456 }
 
-  expect(renderItems(oldState, newState)).toEqual(['Viewlet.setDom2', 456, []])
+  expect(renderItems(oldState, newState)).toStrictEqual(['Viewlet.setDom2', 456, []])
 })
 
 test('renderItems includes virtual DOM for available hover content', () => {
@@ -18,7 +18,7 @@ test('renderItems includes virtual DOM for available hover content', () => {
     uid: 222,
   }
 
-  expect(renderItems(oldState, newState)).toEqual([
+  expect(renderItems(oldState, newState)).toStrictEqual([
     'Viewlet.setDom2',
     222,
     expect.arrayContaining([expect.objectContaining({ text: 'documentation' })]),

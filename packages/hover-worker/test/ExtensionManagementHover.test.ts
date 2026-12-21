@@ -18,13 +18,13 @@ test('executeHoverProvider sends document context and offset to extension manage
     'Extensions.executeHoverProvider': () => ({ contents: ['test hover'] }),
   })
 
-  await expect(executeHoverProvider(1, 'typescript', 10)).resolves.toEqual({ contents: ['test hover'] })
+  await expect(executeHoverProvider(1, 'typescript', 10)).resolves.toStrictEqual({ contents: ['test hover'] })
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.executeHoverProvider', textDocument, 10]])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.executeHoverProvider', textDocument, 10]])
 })
 
 test('executeHoverProvider returns undefined when there is no matching provider', async () => {

@@ -1,5 +1,5 @@
 import type { HoverState } from '../HoverState/HoverState.ts'
-import * as FindWidgetStates from '../HoverStates/HoverStates.ts'
+import * as HoverStates from '../HoverStates/HoverStates.ts'
 
 export const create = (uid: number, x: number, y: number, width: number, height: number, editorUid: number, editorLanguageId: string): void => {
   const state: HoverState = {
@@ -28,5 +28,5 @@ export const create = (uid: number, x: number, y: number, width: number, height:
     x: 0,
     y: 0,
   }
-  FindWidgetStates.set(uid, state, state)
+  HoverStates.set(uid, state, state)
 }

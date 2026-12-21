@@ -14,5 +14,5 @@ test('getCommandIds should return readonly array of strings', () => {
 test('getCommandIds should return consistent results across calls', () => {
   const result1 = getCommandIds()
   const result2 = getCommandIds()
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })

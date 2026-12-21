@@ -14,7 +14,7 @@ test('render2 applies the requested renderer to the latest state', () => {
   const newState = { ...oldState, documentation: 'updated' }
   HoverStates.set(123, oldState, newState)
 
-  expect(render2(123, [DiffType.RenderItems])).toEqual([['Viewlet.setDom2', 123, []]])
+  expect(render2(123, [DiffType.RenderItems])).toStrictEqual([['Viewlet.setDom2', 123, []]])
   expect(HoverStates.get(123)).toMatchObject({ newState, oldState: newState })
 })
 
@@ -24,6 +24,13 @@ test('render2 keeps state for independent widget identifiers', () => {
   HoverStates.set(123, firstState, firstState)
   HoverStates.set(456, secondState, secondState)
 
-  expect(render2(456, [DiffType.RenderItems])).toEqual([['Viewlet.setDom2', 456, []]])
+  expect(render2(456, [DiffType.RenderItems])).toStrictEqual([['Viewlet.setDom2', 456, []]])
   expect(HoverStates.get(123)).toMatchObject({ newState: firstState, oldState: firstState })
+})
+
+test('render2 renders state changes made after the caller computed its diff', () => {
+  const oldState = { ...createDefaultState(), uid: 123 }
+  HoverStates.set(123, oldState, { ...oldState, documentation: 'updated' })
+
+  expect(render2(123, []).length).toBeGreaterThan(0)
 })

@@ -34,7 +34,7 @@ test('getEditorHoverInfo filters diagnostics and returns matching diagnostics wh
   ]
   configureRpc(undefined, diagnostics)
   const result = await getEditorHoverInfo(...args)
-  expect(result?.matchingDiagnostics).toEqual([diagnostics[0]])
+  expect(result?.matchingDiagnostics).toStrictEqual([diagnostics[0]])
 })
 
 test('getEditorHoverInfo returns undefined when neither hover nor matching diagnostic exists', async () => {
