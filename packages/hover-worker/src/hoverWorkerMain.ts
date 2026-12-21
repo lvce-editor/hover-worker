@@ -1,3 +1,3 @@
 import * as Main from './parts/Main/Main.ts'
 
-await Main.main()
+void Main.main()

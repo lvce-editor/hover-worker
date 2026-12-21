@@ -4,7 +4,7 @@ import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomE
 import { text } from '../src/parts/VirtualDomHelpers/VirtualDomHelpers.ts'
 
 test('getHoverVirtualDom omits empty content and renders each available section', () => {
-  expect(getHoverVirtualDom([], [], [])).toEqual([])
+  expect(getHoverVirtualDom([], [], [])).toStrictEqual([])
 
   const diagnostics = [{ code: 7, message: 'problem', source: 'TypeScript' }]
   const documentation = [{ childCount: 1, type: VirtualDomElements.Div }, text('documentation')]
@@ -46,7 +46,7 @@ test('getHoverVirtualDom counts diagnostics, signature, and documentation togeth
   const dom = getHoverVirtualDom([['const value: undefined']], documentation, diagnostics)
 
   expect(dom[0].childCount).toBe(4)
-  expect(dom.map((node) => node.text).filter(Boolean)).toEqual([
+  expect(dom.map((node) => node.text).filter(Boolean)).toStrictEqual([
     'Unexpected console statement',
     'no-console (1)',
     'const value: undefined',

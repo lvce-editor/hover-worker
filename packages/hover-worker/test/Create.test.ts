@@ -1,6 +1,6 @@
 import { expect, test } from '@jest/globals'
 import { create } from '../src/parts/Create/Create.ts'
-import * as FindWidgetStates from '../src/parts/HoverStates/HoverStates.ts'
+import * as HoverStates from '../src/parts/HoverStates/HoverStates.ts'
 
 test('create - creates and sets completion state', () => {
   const uid = 1
@@ -11,5 +11,5 @@ test('create - creates and sets completion state', () => {
   const editorUid = 2
   const editorLanguageId = 'typescript'
   create(uid, x, y, width, height, editorUid, editorLanguageId)
-  expect(FindWidgetStates.get(uid)).toBeDefined()
+  expect(HoverStates.get(uid)).toBeDefined()
 })

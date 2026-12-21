@@ -10,7 +10,7 @@ beforeEach(() => {
 })
 
 test('getHoverDetails returns empty details for a provider error', async () => {
-  await expect(getHoverDetails({}, new Error('failed'), ...options)).resolves.toEqual({
+  await expect(getHoverDetails({}, new Error('failed'), ...options)).resolves.toStrictEqual({
     documentation: '',
     documentationHeight: 0,
     lineInfos: [],
@@ -29,17 +29,17 @@ test('getHoverDetails selects valid code, documentation text, and language fallb
     ...options,
   )
   expect(result.documentation).toBe('  Hover text  ')
-  expect(result.lineInfos).toEqual([])
+  expect(result.lineInfos).toStrictEqual([])
 })
 
 test('getHoverDetails ignores invalid display strings and uses documentation when present', async () => {
   const result = await getHoverDetails({ displayString: 1, displayStringLanguageId: 2, documentation: ' docs ', text: 'fallback' }, null, ...options)
   expect(result.documentation).toBe(' docs ')
-  expect(result.lineInfos).toEqual([])
+  expect(result.lineInfos).toStrictEqual([])
 })
 
 test('getHoverDetails uses empty strings when optional text is missing', async () => {
   const result = await getHoverDetails({}, null, ...options)
   expect(result.documentation).toBe('')
-  expect(result.lineInfos).toEqual([])
+  expect(result.lineInfos).toStrictEqual([])
 })
