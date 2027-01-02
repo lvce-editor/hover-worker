@@ -6,8 +6,8 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
   // arrange - add providers with different content and extra fields
   const mixedUrl = import.meta.resolve('../fixtures/editor.hover-show-mixed-providers')
   const workingUrl = import.meta.resolve('../fixtures/editor.hover-show')
-  await Extension.addWebExtension(workingUrl)
-  await Extension.addWebExtension(mixedUrl)
+  await using _extension = await Extension.addWebExtension(workingUrl)
+  await using _extension2 = await Extension.addWebExtension(mixedUrl)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/src/test.xyz`, 'globalThis.AbortSignal.abort()')
   await Main.openUri(`${tmpDir}/src/test.xyz`)
