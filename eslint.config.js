@@ -28,4 +28,9 @@ export default defineConfig([
       '@typescript-eslint/no-floating-promises': 'error',
     },
   },
+  {
+    // test-worker's Test parameter type is not readonly, so this rule reports unchanged e2e files.
+    files: ['packages/e2e/**'],
+    rules: { '@typescript-eslint/prefer-readonly-parameter-types': 'off' },
+  },
 ])

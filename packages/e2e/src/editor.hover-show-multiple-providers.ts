@@ -6,8 +6,8 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
   // arrange
   const url1 = import.meta.resolve('../fixtures/editor.hover-show-multiple-providers-1')
   const url2 = import.meta.resolve('../fixtures/editor.hover-show-multiple-providers-2')
-  await Extension.addWebExtension(url1)
-  await Extension.addWebExtension(url2)
+  await using _extension = await Extension.addWebExtension(url1)
+  await using _extension2 = await Extension.addWebExtension(url2)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/src/test.xyz`, 'globalThis.AbortSignal.abort()')
   await Main.openUri(`${tmpDir}/src/test.xyz`)
