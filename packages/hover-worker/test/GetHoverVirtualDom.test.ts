@@ -53,3 +53,19 @@ test('getHoverVirtualDom counts diagnostics, signature, and documentation togeth
     'The value may be undefined.',
   ])
 })
+
+test('getHoverVirtualDom shows the hovers of several extensions below each other', () => {
+  const dom = getHoverVirtualDom(
+    [['a', 'Token']],
+    [text('first')],
+    [],
+    [
+      { documentationVirtualDom: [text('second')], lineInfos: [] },
+      { documentationVirtualDom: [text('third')], lineInfos: [['c', 'Token']] },
+    ],
+  )
+
+  expect(dom[0].childCount).toBe(6)
+  expect(dom.flatMap((node) => (node.text ? [node.text] : []))).toStrictEqual(['a', 'first', 'second', 'c', 'third'])
+  expect(dom.filter((node) => node.className === 'HoverDocumentation Markdown HoverDocumentationSeparated')).toHaveLength(1)
+})

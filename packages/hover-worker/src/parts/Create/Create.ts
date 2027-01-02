@@ -3,6 +3,7 @@ import * as HoverStates from '../HoverStates/HoverStates.ts'
 
 export const create = (uid: number, x: number, y: number, width: number, height: number, editorUid: number, editorLanguageId: string): void => {
   const state: HoverState = {
+    additionalSections: [],
     documentation: '',
     documentationVirtualDom: [],
     editorLanguageId,

@@ -2,6 +2,7 @@ import type { HoverState } from '../HoverState/HoverState.ts'
 
 export const createDefaultState = (): HoverState => {
   return {
+    additionalSections: [],
     documentation: '',
     documentationVirtualDom: [],
     editorLanguageId: '',

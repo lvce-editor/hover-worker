@@ -2,13 +2,15 @@ import * as MeasureTextHeight from '../MeasureTextHeight/MeasureTextHeight.ts'
 import * as TokenizeCodeBlock from '../TokenizeCodeBlock/TokenizeCodeBlock.ts'
 
 export interface Hover {
+  // Hovers of further extensions. Older versions of the extension management worker never set this field.
+  readonly additionalHovers?: unknown
   readonly displayString?: unknown
   readonly displayStringLanguageId?: unknown
   readonly documentation?: unknown
   readonly text?: unknown
 }
 
-interface HoverDetails {
+export interface HoverDetails {
   readonly documentation: string
   readonly documentationHeight: number
   readonly lineInfos: Awaited<ReturnType<typeof TokenizeCodeBlock.tokenizeCodeBlock>>

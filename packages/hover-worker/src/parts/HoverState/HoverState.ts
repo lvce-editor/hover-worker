@@ -1,8 +1,11 @@
 import type { Diagnostic } from '../GetHoverVirtualDom/GetHoverVirtualDom.ts'
+import type { HoverSection } from '../HoverSection/HoverSection.ts'
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 type LineInfo = readonly string[]
 
 export interface HoverState {
+  // Hovers of further extensions, shown below the first one.
+  readonly additionalSections: readonly HoverSection[]
   readonly documentation: string
   readonly documentationVirtualDom: readonly VirtualDomNode[]
   readonly editorLanguageId: string
