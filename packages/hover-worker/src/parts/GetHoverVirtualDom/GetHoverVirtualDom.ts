@@ -1,4 +1,4 @@
-/* eslint-disable unicorn/no-immediate-mutation */
+import type { HoverSection } from '../HoverSection/HoverSection.ts'
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
@@ -16,6 +16,8 @@ export interface Diagnostic {
 const hoverClassName = MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.EditorHover)
 const problemClassName = MergeClassNames.mergeClassNames(ClassNames.HoverDisplayString, ClassNames.HoverProblem)
 const hoverDocumentationClassName = MergeClassNames.mergeClassNames(ClassNames.HoverDocumentation, 'Markdown')
+
+const separatedDocumentationClassName = MergeClassNames.mergeClassNames(hoverDocumentationClassName, ClassNames.HoverDocumentationSeparated)
 
 const hoverProblemMessage: VirtualDomNode = {
   childCount: 1,
@@ -36,15 +38,8 @@ const sash: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
-const getChildCount = (
-  lineInfos: readonly (readonly string[])[],
-  documentationVirtualDom: readonly VirtualDomNode[],
-  diagnostics: readonly Diagnostic[],
-): number => {
-  const diagnosticsCount = diagnostics.length > 0 ? 1 : 0
-  const lineInfosCount = lineInfos.length > 0 ? 1 : 0
-  const documentationCount = documentationVirtualDom.length > 0 ? 1 : 0
-  return lineInfosCount + documentationCount + diagnosticsCount
+const getSectionChildCount = ({ documentationVirtualDom, lineInfos }: HoverSection): number => {
+  return (lineInfos.length > 0 ? 1 : 0) + (documentationVirtualDom.length > 0 ? 1 : 0)
 }
 
 const getDocumentationChildCount = (documentationVirtualDom: readonly VirtualDomNode[]): number => {
@@ -59,17 +54,47 @@ const getDocumentationChildCount = (documentationVirtualDom: readonly VirtualDom
   return stack.length
 }
 
+const getSectionVirtualDom = ({ documentationVirtualDom, lineInfos }: HoverSection, index: number): readonly VirtualDomNode[] => {
+  const dom: VirtualDomNode[] = []
+  if (lineInfos.length > 0) {
+    dom.push(
+      {
+        childCount: lineInfos.length,
+        className: ClassNames.HoverDisplayString,
+        type: VirtualDomElements.Div,
+      },
+      ...GetLineInfosVirtualDom.getLineInfosVirtualDom(lineInfos),
+    )
+  }
+  if (documentationVirtualDom.length > 0) {
+    dom.push(
+      {
+        childCount: getDocumentationChildCount(documentationVirtualDom),
+        // A display string already has a border above it.
+        className: lineInfos.length === 0 && index > 0 ? separatedDocumentationClassName : hoverDocumentationClassName,
+        type: VirtualDomElements.Div,
+      },
+      ...documentationVirtualDom,
+    )
+  }
+  return dom
+}
+
 export const getHoverVirtualDom = (
   lineInfos: readonly (readonly string[])[],
   documentationVirtualDom: readonly VirtualDomNode[],
   diagnostics: readonly Diagnostic[],
+  additionalSections: readonly HoverSection[] = [],
 ): readonly VirtualDomNode[] => {
   if (lineInfos.length === 0 && documentationVirtualDom.length === 0 && diagnostics.length === 0) {
     return []
   }
   const dom: VirtualDomNode[] = []
+  const sections: readonly HoverSection[] = [{ documentationVirtualDom, lineInfos }, ...additionalSections]
+  const diagnosticsCount = diagnostics.length > 0 ? 1 : 0
+  const sectionsCount = sections.reduce((total, section) => total + getSectionChildCount(section), 0)
   dom.push({
-    childCount: getChildCount(lineInfos, documentationVirtualDom, diagnostics) + 1,
+    childCount: diagnosticsCount + sectionsCount + 1,
     className: hoverClassName,
     type: VirtualDomElements.Div,
   })
@@ -84,29 +109,7 @@ export const getHoverVirtualDom = (
     }
   }
 
-  if (lineInfos.length > 0) {
-    const lineInfosDom = GetLineInfosVirtualDom.getLineInfosVirtualDom(lineInfos)
-    dom.push(
-      {
-        childCount: lineInfos.length,
-        className: ClassNames.HoverDisplayString,
-        type: VirtualDomElements.Div,
-      },
-      ...lineInfosDom,
-    )
-  }
-
-  if (documentationVirtualDom.length > 0) {
-    dom.push(
-      {
-        childCount: getDocumentationChildCount(documentationVirtualDom),
-        className: hoverDocumentationClassName,
-        type: VirtualDomElements.Div,
-      },
-      ...documentationVirtualDom,
-    )
-  }
-
+  dom.push(...sections.flatMap(getSectionVirtualDom))
   dom.push(sash)
 
   return dom

@@ -84,3 +84,56 @@ test('loadContent caps diagnostic hover height at 300 pixels', async () => {
     width: 300,
   })
 })
+
+test('loadContent shows the hovers of several extensions in order', async () => {
+  configureRpc({ additionalHovers: [{ documentation: 'second' }, {}, undefined, { text: 'third' }], documentation: 'first' })
+  const documentationVirtualDom = [{ childCount: 1, type: VirtualDomElements.Div }, text('rendered docs')]
+  await expect(loadContent(createDefaultState())).resolves.toMatchObject({
+    additionalSections: [
+      { documentationVirtualDom, lineInfos: [] },
+      { documentationVirtualDom, lineInfos: [] },
+    ],
+    documentation: 'first',
+    documentationVirtualDom,
+  })
+})
+
+interface EditorContent {
+  readonly columnIndex: number
+  readonly lines: readonly string[]
+}
+
+test.each<readonly [string, EditorContent]>([
+  ['the cursor moved', { columnIndex: 6, lines: ['const test = 1'] }],
+  ['the text changed', { columnIndex: 5, lines: ['let test = 1'] }],
+])('loadContent discards a late result after %s', async (_name, change) => {
+  const closeWidget = jest.fn()
+  let current: EditorContent = { columnIndex: 5, lines: ['const test = 1'] }
+  RendererWorker.set(createMockRpc({ commandMap: { 'MeasureTextHeight.measureTextBlockHeight': () => 41 } }))
+  EditorWorker.set(
+    createMockRpc({
+      commandMap: {
+        'Editor.closeWidget2': closeWidget,
+        'Editor.getDiagnostics': () => [],
+        'Editor.getLines2': () => current.lines,
+        'Editor.getPositionAtCursor': () => ({ columnIndex: current.columnIndex, rowIndex: 2, x: 12, y: 34 }),
+        'Editor.getUri': () => 'file:///test.ts',
+        'Editor.getWordAtOffset2': () => 'leading',
+        'Editor.getWordBefore2': () => 'word',
+      },
+    }),
+  )
+  ExtensionManagementWorker.set(
+    createMockRpc({
+      commandMap: {
+        'Extensions.executeHoverProvider': () => {
+          current = change
+          return { documentation: 'late' }
+        },
+      },
+    }),
+  )
+  const state = createDefaultState()
+  await expect(loadContent(state)).resolves.toBe(state)
+  expect(closeWidget).not.toHaveBeenCalled()
+})

@@ -1,6 +1,7 @@
 export const EditorHover = 'EditorHover'
 export const HoverDisplayString = 'HoverDisplayString'
 export const HoverDocumentation = 'HoverDocumentation'
+export const HoverDocumentationSeparated = 'HoverDocumentationSeparated'
 export const HoverEditorRow = 'HoverEditorRow'
 export const HoverProblem = 'HoverProblem'
 export const HoverProblemDetail = 'HoverProblemDetail'
